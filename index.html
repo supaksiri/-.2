@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ภารกิจพิชิตคำถูก–คำผิด ม.2</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- หน้าแรก -->
+<div id="page-home" class="page active">
+  <div class="home-bg">
+    <div class="mascot-wrap">
+      <div class="mascot">🕵️</div>
+      <div class="mascot-badge">นักสืบคำไทย</div>
+    </div>
+    <h1 class="game-title">ภารกิจพิชิต<br><span>คำถูก–คำผิด</span></h1>
+    <p class="game-subtitle">ชั้นมัธยมศึกษาปีที่ 2</p>
+    <div class="home-stars">⭐⭐⭐⭐⭐</div>
+    <div class="base-preview">
+      <span>📍 5 ฐาน</span>
+      <span>📝 50 ข้อ</span>
+      <span>🏅 เหรียญรางวัล</span>
+    </div>
+    <button class="btn btn-primary btn-xl" onclick="showPage('page-login')">🚀 เริ่มภารกิจ</button>
+    <button class="btn btn-ghost" onclick="showTeacherLogin()">👩‍🏫 ครูผู้สอน</button>
+  </div>
+</div>
+
+<!-- Teacher Login Modal -->
+<div id="modal-teacher" class="modal-overlay hidden">
+  <div class="modal-box">
+    <h3>🔐 เข้าสู่ระบบครู</h3>
+    <input type="password" id="teacher-pass" class="input-field" placeholder="กรอกรหัสผ่าน" maxlength="10">
+    <div id="teacher-pass-error" class="error-msg hidden">รหัสผ่านไม่ถูกต้อง</div>
+    <div class="modal-actions">
+      <button class="btn btn-primary" onclick="checkTeacherPass()">เข้าสู่ระบบ</button>
+      <button class="btn btn-ghost" onclick="closeModal('modal-teacher')">ยกเลิก</button>
+    </div>
+  </div>
+</div>
+
+<!-- หน้า Login นักเรียน -->
+<div id="page-login" class="page">
+  <div class="page-header">
+    <button class="btn-back" onclick="showPage('page-home')">← กลับ</button>
+    <h2>🧑‍🎓 ข้อมูลนักเรียน</h2>
+  </div>
+  <div class="login-card">
+    <div class="login-mascot">🕵️</div>
+    <p class="login-desc">กรอกข้อมูลของคุณก่อนเริ่มภารกิจ</p>
+    <div class="form-group">
+      <label>ชื่อ–สกุล <span class="required">*</span></label>
+      <input type="text" id="student-name" class="input-field" placeholder="เช่น สมชาย ใจดี">
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>ชั้น <span class="required">*</span></label>
+        <input type="text" id="student-class" class="input-field" placeholder="เช่น ม.2/1">
+      </div>
+      <div class="form-group">
+        <label>เลขที่ <span class="required">*</span></label>
+        <input type="number" id="student-no" class="input-field" placeholder="1" min="1" max="50">
+      </div>
+    </div>
+    <div id="login-error" class="error-msg hidden">กรุณากรอกข้อมูลให้ครบถ้วน</div>
+    <button class="btn btn-primary btn-xl" onclick="doLogin()">✅ ยืนยันและเริ่มเกม</button>
+  </div>
+</div>
+
+<!-- หน้าแผนที่ฐาน -->
+<div id="page-map" class="page">
+  <div class="page-header">
+    <div class="student-info-bar" id="student-info-bar"></div>
+  </div>
+  <div class="map-title">🗺️ แผนที่ภารกิจ</div>
+  <div class="total-progress-wrap">
+    <div class="total-score-display" id="map-total-score">คะแนนรวม: 0 / 50</div>
+    <div class="progress-bar-wrap"><div class="progress-bar" id="map-progress" style="width:0%"></div></div>
+  </div>
+  <div class="bases-grid" id="bases-grid"></div>
+  <div id="map-complete-btn" class="hidden" style="text-align:center;margin-top:20px">
+    <button class="btn btn-gold btn-xl" onclick="showFinalResult()">🏆 ดูผลสรุปรวม</button>
+  </div>
+</div>
+
+<!-- หน้าเล่นโจทย์ -->
+<div id="page-quiz" class="page">
+  <div class="quiz-topbar">
+    <button class="btn-back-sm" onclick="confirmLeaveQuiz()">← ออก</button>
+    <div class="quiz-base-label" id="quiz-base-label"></div>
+    <div class="hearts-display" id="hearts-display"></div>
+  </div>
+  <div class="quiz-progress-wrap">
+    <div class="quiz-progress-text" id="quiz-progress-text"></div>
+    <div class="progress-bar-wrap"><div class="progress-bar" id="quiz-progress-bar"></div></div>
+  </div>
+  <div class="quiz-card" id="quiz-card">
+    <div class="question-text" id="question-text"></div>
+    <div class="choices-grid" id="choices-grid"></div>
+    <div class="hint-section" id="hint-section">
+      <button class="btn-hint" id="hint-btn" onclick="showHint()">💡 ขอคำใบ้</button>
+      <div class="hint-text hidden" id="hint-text"></div>
+    </div>
+  </div>
+  <div class="answer-feedback hidden" id="answer-feedback">
+    <div class="feedback-icon" id="feedback-icon"></div>
+    <div class="feedback-text" id="feedback-text"></div>
+    <div class="explanation-text" id="explanation-text"></div>
+    <button class="btn btn-primary" id="next-btn" onclick="nextQuestion()">ถัดไป →</button>
+  </div>
+</div>
+
+<!-- Game Over (หัวใจหมด) -->
+<div id="page-gameover" class="page">
+  <div class="gameover-wrap">
+    <div class="gameover-icon">💔</div>
+    <h2>ยังไม่ผ่านภารกิจ</h2>
+    <p>ควรฝึกคำไทยเพิ่มเติม แล้วลองใหม่อีกครั้ง</p>
+    <div class="gameover-base" id="gameover-base-name"></div>
+    <button class="btn btn-primary btn-xl" onclick="retryCurrentBase()">🔄 เริ่มฐานใหม่</button>
+    <button class="btn btn-ghost" onclick="showPage('page-map')">📍 กลับแผนที่</button>
+  </div>
+</div>
+
+<!-- หน้าสรุปผลแต่ละฐาน -->
+<div id="page-base-result" class="page">
+  <div class="result-wrap" id="base-result-content"></div>
+</div>
+
+<!-- หน้าสรุปผลรวม -->
+<div id="page-final" class="page">
+  <div class="final-report" id="final-report">
+    <div class="report-header">
+      <div class="report-logo">🕵️</div>
+      <h2>ใบรายงานผลภารกิจ<br>คำถูก–คำผิด ม.2</h2>
+    </div>
+    <div class="report-student" id="report-student"></div>
+    <div class="report-scores" id="report-scores"></div>
+    <div class="report-level" id="report-level"></div>
+    <div class="report-advice" id="report-advice"></div>
+    <div class="report-footer">ครูผู้สอนสามารถใช้ผลนี้ประกอบการวางแผนสอนเสริมทักษะการเขียนคำไทย</div>
+  </div>
+  <div class="final-actions">
+    <button class="btn btn-primary" onclick="window.print()">📸 แคปหน้าจอส่งครู</button>
+    <button class="btn btn-secondary" onclick="restartGame()">🔄 เริ่มใหม่</button>
+    <button class="btn btn-ghost" onclick="showPage('page-home')">🏠 กลับหน้าแรก</button>
+  </div>
+</div>
+
+<!-- หน้าแดชบอร์ดครู -->
+<div id="page-teacher" class="page">
+  <div class="teacher-header">
+    <button class="btn-back" onclick="showPage('page-home')">← กลับหน้าแรก</button>
+    <h2>👩‍🏫 แดชบอร์ดครู</h2>
+    <div class="teacher-actions">
+      <button class="btn btn-success" onclick="exportCSV()">📥 ส่งออก CSV</button>
+      <button class="btn btn-danger" onclick="clearAllData()">🗑️ ล้างข้อมูล</button>
+    </div>
+  </div>
+  <div class="teacher-summary" id="teacher-summary"></div>
+  <div class="teacher-table-wrap">
+    <table class="teacher-table" id="teacher-table">
+      <thead>
+        <tr>
+          <th>ชื่อ–สกุล</th>
+          <th>ชั้น</th>
+          <th>เลขที่</th>
+          <th>ฐาน 1<br><small>รร</small></th>
+          <th>ฐาน 2<br><small>ญ ณ น</small></th>
+          <th>ฐาน 3<br><small>ศ ษ ส</small></th>
+          <th>ฐาน 4<br><small>คำยาก</small></th>
+          <th>ฐาน 5<br><small>แก้ไข</small></th>
+          <th>รวม</th>
+          <th>ระดับ</th>
+          <th>วันที่</th>
+        </tr>
+      </thead>
+      <tbody id="teacher-tbody"></tbody>
+    </table>
+    <div id="teacher-empty" class="teacher-empty hidden">ยังไม่มีข้อมูลนักเรียน</div>
+  </div>
+</div>
+
+<script src="questions.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
